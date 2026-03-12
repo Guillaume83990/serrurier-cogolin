@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — SerruriePro Cogolin | Devis Serrurier Var</title>
+    <meta name="description"
+        content="Contactez SerruriePro Cogolin pour un devis gratuit ou une urgence serrurerie dans le Var. Réponse rapide garantie.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🔑</div>
+                <div class="logo-text">
+                    <strong>SerruriePro</strong>
+                    <span>Cogolin · Var</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tel:0612345678" class="btn-urgence">☎ 06 12 34 56 78</a></li>
+            </ul>
+            <button class="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div class="mobile-menu">
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="tel:0612345678" style="color:var(--or)">☎ 06 12 34 56 78</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="contact-hero">
+        <div class="container">
+            <p class="section-label fade-up">Parlons-nous</p>
+            <h1 class="page-hero-title fade-up">Nous <span class="gold">contacter</span></h1>
+        </div>
+    </section>
+
+    <!-- URGENCE CTA -->
+    <div class="urgence-cta">
+        <div class="container urgence-cta-inner">
+            <div>
+                <strong>🔑 Urgence serrurerie ?</strong>
+                <span>Appelez directement — réponse immédiate 24h/24</span>
+            </div>
+            <a href="tel:0612345678" class="btn btn-primary">☎ 06 12 34 56 78</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTACT -->
+    <section class="contact-section">
+        <div class="container contact-layout">
+
+            <!-- FORMULAIRE -->
+            <div class="form-wrap fade-up">
+                <h2 class="form-title">Demande de devis<br><span class="gold">ou renseignement</span></h2>
+                <p class="form-sub">Réponse sous 2h en journée. Pour une urgence, appelez directement.</p>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Jean" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" placeholder="Dupont" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="jean.dupont@email.fr" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tel">Téléphone</label>
+                        <input type="tel" id="tel" name="tel" placeholder="06 00 00 00 00">
+                    </div>
+                    <div class="form-group">
+                        <label for="commune">Commune *</label>
+                        <select id="commune" name="commune" required>
+                            <option value="">— Sélectionnez votre commune —</option>
+                            <option>Cogolin</option>
+                            <option>Grimaud</option>
+                            <option>Saint-Tropez</option>
+                            <option>Sainte-Maxime</option>
+                            <option>La Croix-Valmer</option>
+                            <option>Ramatuelle</option>
+                            <option>Cavalaire-sur-Mer</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prestation">Type de prestation *</label>
+                        <select id="prestation" name="prestation" required>
+                            <option value="">— Sélectionnez une prestation —</option>
+                            <option>Ouverture de porte</option>
+                            <option>Remplacement de serrure</option>
+                            <option>Blindage de porte</option>
+                            <option>Duplication de clé</option>
+                            <option>Coffre-fort</option>
+                            <option>Autre / Je ne sais pas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5"
+                            placeholder="Décrivez votre problème ou votre besoin…"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Envoyer ma demande →
+                    </button>
+                </form>
+            </div>
+
+            <!-- INFOS CONTACT -->
+            <div class="contact-infos fade-up">
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Téléphone</h3>
+                    <a href="tel:0612345678">06 12 34 56 78</a>
+                    <small>Disponible 24h/24 pour les urgences</small>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:contact@serruriecogolin.fr">contact@serruriecogolin.fr</a>
+                    <small>Réponse sous 2h en journée</small>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Adresse atelier</h3>
+                    <span>12 Rue des Artisans<br>83310 Cogolin</span>
+                    <small>Lun–Ven 8h–18h · Sam 9h–12h</small>
+                </div>
+                <!-- Remplacer src="img/carte-cogolin.jpg" par une capture Google Maps -->
+                <div class="map-wrap">
+                    <img src="images/map-serrurier.webp" alt="Plan d'accès atelier Cogolin">
+                    <div class="map-pin">📍 SerruriePro Cogolin</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">🔑</div>
+                        <div class="logo-text">
+                            <strong>SerruriePro</strong>
+                            <span>Cogolin · Var</span>
+                        </div>
+                    </a>
+                    <p>Serrurier professionnel agréé, certifié A2P. Intervention rapide dans tout le golfe de
+                        Saint-Tropez.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:0612345678">06 12 34 56 78</a></li>
+                        <li><a href="mailto:contact@serruriecogolin.fr">contact@serruriecogolin.fr</a></li>
+                        <li><span style="color:var(--gris)">12 Rue des Artisans<br>83310 Cogolin</span></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Confidentialité</a></li>
+                        <li><a href="cgv.html">CGV</a></li>
+                        <li><a href="plan-du-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 SerruriePro Cogolin — Tous droits réservés</span>
+                <span>Site réalisé par <a href="https://sudwebproject.com"
+                        style="color:var(--or); text-decoration:none">Sud Web Project</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- URGENCE BAR -->
+    <div class="urgence-bar">
+        🔑 Urgence serrurerie 24h/24 — <a href="tel:0612345678">06 12 34 56 78</a>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
