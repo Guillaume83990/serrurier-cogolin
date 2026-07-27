@@ -11,10 +11,17 @@
 
 .page-hero-title {
     font-family: var(--font-title);
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(2.1rem, 5vw + 1rem, 5.5rem);
     line-height: 1;
     letter-spacing: .04em;
     margin-top: 12px;
+    overflow-wrap: break-word;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .contact-hero {
+        padding: 100px 0 32px;
+    }
 }
 
 /* ---- URGENCE CTA ---- */
@@ -63,11 +70,12 @@
     border: 1px solid rgba(255, 255, 255, .07);
     border-radius: 12px;
     padding: 48px;
+    min-width: 0;
 }
 
 .form-title {
     font-family: var(--font-title);
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2rem);
     line-height: 1.1;
     letter-spacing: .04em;
     margin-bottom: 8px;
@@ -109,11 +117,13 @@
     padding: 14px 18px;
     color: var(--blanc);
     font-family: var(--font-body);
-    font-size: .95rem;
+    /* 16px minimum : empêche le zoom automatique de Safari iOS au focus */
+    font-size: 1rem;
     font-weight: 300;
     transition: border-color var(--trans), box-shadow var(--trans);
     outline: none;
     width: 100%;
+    min-height: 44px;
 }
 
 .form-group input::placeholder,
@@ -196,6 +206,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
 }
 
 .info-card {
@@ -204,6 +215,7 @@
     border-radius: 8px;
     padding: 24px 28px;
     transition: border-color var(--trans);
+    min-width: 0;
 }
 
 .info-card:hover {
@@ -231,6 +243,7 @@
     text-decoration: none;
     font-size: .95rem;
     line-height: 1.6;
+    padding: 4px 0;
     transition: color var(--trans);
 }
 
@@ -251,11 +264,13 @@
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, .07);
+    width: 100%;
+    flex: 1 1 100%;
 }
 
 .map-wrap img {
     width: 100%;
-    height: 200px;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
     filter: brightness(.7) saturate(.6);
@@ -275,6 +290,15 @@
 }
 
 /* ---- RESPONSIVE ---- */
+
+/* Tablette paysage large : resserre la sidebar avant le stack complet */
+@media (max-width: 1100px) {
+    .contact-layout {
+        grid-template-columns: 1fr 320px;
+        gap: 48px;
+    }
+}
+
 @media (max-width: 900px) {
     .contact-layout {
         grid-template-columns: 1fr;
@@ -287,6 +311,10 @@
 
     .info-card {
         flex: 1 1 220px;
+    }
+
+    .map-wrap {
+        flex: 1 1 100%;
     }
 }
 
@@ -302,5 +330,13 @@
     .urgence-cta-inner {
         flex-direction: column;
         text-align: center;
+    }
+
+    .contact-infos {
+        flex-direction: column;
+    }
+
+    .info-card {
+        flex: 1 1 auto;
     }
 }

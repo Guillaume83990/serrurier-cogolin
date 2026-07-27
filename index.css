@@ -6,6 +6,8 @@
 .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
+    /* corrige le saut dû à la barre d'adresse mobile */
     display: flex;
     align-items: center;
     padding-top: 72px;
@@ -39,22 +41,24 @@
     z-index: 1;
     padding-top: 40px;
     padding-bottom: 100px;
+    width: 100%;
 }
 
 .hero-title {
     font-family: var(--font-title);
-    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-size: clamp(2.4rem, 7vw + 1rem, 6.5rem);
     line-height: 1;
     letter-spacing: .04em;
     margin-bottom: 24px;
 }
 
 .hero-sub {
-    font-size: 1.15rem;
+    font-size: clamp(.9rem, .8rem + .5vw, 1.15rem);
     color: var(--gris-c);
     margin-bottom: 36px;
     font-weight: 300;
     line-height: 1.75;
+    max-width: 46ch;
 }
 
 .hero-ctas {
@@ -110,7 +114,7 @@
 .stat-number {
     display: block;
     font-family: var(--font-title);
-    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 3.2rem);
     color: var(--or);
     letter-spacing: .04em;
     line-height: 1;
@@ -158,7 +162,7 @@
 }
 
 .service-img-wrap {
-    height: 200px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
 }
 
@@ -207,6 +211,9 @@
     text-decoration: none;
     text-transform: uppercase;
     transition: color var(--trans);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .service-link:hover {
@@ -227,9 +234,12 @@
 
 .zone-img img {
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     border-radius: 8px;
     border: 1px solid rgba(200, 146, 42, .2);
     box-shadow: var(--shadow);
+    display: block;
 }
 
 .zone-list {
@@ -243,6 +253,9 @@
 .zone-list li {
     color: var(--gris-c);
     font-size: .9rem;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
 }
 
 /* ---- TÉMOIGNAGES ---- */
@@ -313,6 +326,13 @@
 
 /* ---- RESPONSIVE ---- */
 
+/* Desktop réduit / tablette paysage large : évite l'écrasement du gap zone */
+@media (max-width: 1100px) {
+    .zone-layout {
+        gap: 48px;
+    }
+}
+
 /* Tablette paysage */
 @media (max-width: 1024px) {
     .services-grid {
@@ -366,16 +386,12 @@
 
 /* Mobile */
 @media (max-width: 600px) {
-    .hero-title {
-        font-size: clamp(2.2rem, 9vw, 3rem);
-    }
-
-    .hero-sub {
-        font-size: .95rem;
-    }
-
     .hero-ctas {
         flex-direction: column;
+    }
+
+    .hero-ctas .btn {
+        width: 100%;
     }
 
     .hero-content {
@@ -409,5 +425,23 @@
     .badge {
         font-size: .72rem;
         padding: 6px 10px;
+    }
+}
+
+/* Mobile en paysage / hauteurs d'écran courtes : évite que le hero coupe le contenu */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding-top: 88px;
+        padding-bottom: 40px;
+    }
+
+    .hero-content {
+        padding-top: 0;
+        padding-bottom: 40px;
+    }
+
+    .hero-badges {
+        display: none;
     }
 }

@@ -6,7 +6,8 @@
 .page-hero {
     position: relative;
     height: 60vh;
-    min-height: 400px;
+    height: 60dvh;
+    min-height: 320px;
     display: flex;
     align-items: flex-end;
     overflow: hidden;
@@ -32,13 +33,31 @@
     z-index: 1;
     padding-bottom: 60px;
     padding-top: 80px;
+    width: 100%;
 }
 
 .page-hero-title {
     font-family: var(--font-title);
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(2.1rem, 5vw + 1rem, 5.5rem);
     line-height: 1;
     letter-spacing: .04em;
+    overflow-wrap: break-word;
+}
+
+/* Paysage bas (mobile à l'horizontale) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .page-hero {
+        height: auto;
+        min-height: 0;
+        padding-top: 88px;
+        padding-bottom: 24px;
+        display: block;
+    }
+
+    .page-hero-content {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
 }
 
 /* ---- INTRO ---- */
@@ -55,10 +74,13 @@
 
 .intro-img {
     position: relative;
+    min-width: 0;
 }
 
 .intro-img img {
     width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
     border-radius: 8px;
     display: block;
     box-shadow: var(--shadow);
@@ -88,6 +110,10 @@
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
+}
+
+.intro-text {
+    min-width: 0;
 }
 
 .intro-text p {
@@ -130,6 +156,7 @@
     padding: 36px 28px;
     text-align: center;
     transition: transform var(--trans), border-color var(--trans);
+    min-width: 0;
 }
 
 .valeur:hover {
@@ -169,6 +196,10 @@
     align-items: start;
 }
 
+.atelier-text {
+    min-width: 0;
+}
+
 .horaires {
     margin-top: 32px;
     background: var(--acier);
@@ -199,12 +230,13 @@
     border-bottom: none;
 }
 
-/* Grille photos */
+/* Grille photos — hauteurs fluides pour éviter les paliers brutaux */
 .atelier-gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 280px 200px;
+    grid-template-rows: clamp(200px, 24vw, 280px) clamp(150px, 17vw, 200px);
     gap: 12px;
+    min-width: 0;
 }
 
 .atelier-gallery img {
@@ -213,6 +245,7 @@
     object-fit: cover;
     border-radius: 6px;
     transition: transform var(--trans), filter var(--trans);
+    display: block;
 }
 
 .atelier-gallery img:hover {
@@ -234,10 +267,36 @@
     text-align: center;
 }
 
+.cta-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
 /* ---- RESPONSIVE ---- */
+
+/* Tablette paysage large : resserre les gaps avant le stack complet */
+@media (max-width: 1100px) {
+    .intro-layout {
+        grid-template-columns: 340px 1fr;
+        gap: 48px;
+    }
+
+    .atelier-layout {
+        gap: 48px;
+    }
+}
+
 @media (max-width: 900px) {
     .intro-layout {
         grid-template-columns: 1fr;
+    }
+
+    .intro-img {
+        max-width: 420px;
+        margin: 0 auto;
     }
 
     .intro-img-badge {
@@ -254,7 +313,7 @@
     }
 
     .atelier-gallery {
-        grid-template-rows: 200px 160px;
+        grid-template-rows: clamp(180px, 40vw, 220px) clamp(140px, 30vw, 170px);
     }
 }
 
@@ -270,5 +329,13 @@
 
     .gallery-main {
         grid-column: 1;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+    }
+
+    .cta-actions .btn {
+        width: 100%;
     }
 }

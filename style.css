@@ -70,6 +70,9 @@
     --radius: 4px;
     --shadow: 0 8px 32px rgba(0, 0, 0, .45);
     --trans: .3s cubic-bezier(.4, 0, .2, 1);
+
+    /* zone tactile minimale (WCAG 2.5.5 / Apple HIG) */
+    --tap: 44px;
 }
 
 *,
@@ -84,6 +87,9 @@ html {
     scroll-behavior: smooth;
     font-size: 16px;
     overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -94,6 +100,10 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+    /* évite que la barre d'urgence fixe masque le bas du contenu */
+    padding-bottom: 44px;
 }
 
 /* ---- SCROLLBAR ---- */
@@ -176,6 +186,7 @@ nav {
     align-items: center;
     gap: 12px;
     text-decoration: none;
+    min-height: var(--tap);
 }
 
 .logo-icon {
@@ -203,7 +214,7 @@ nav {
 
 .logo-text strong {
     font-family: var(--font-title);
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem);
     letter-spacing: .06em;
     color: var(--blanc);
 }
@@ -230,14 +241,17 @@ nav {
     text-transform: uppercase;
     font-weight: 400;
     position: relative;
-    padding-bottom: 2px;
+    padding: 12px 0;
     transition: color var(--trans);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
 }
 
 .nav-links a::after {
     content: '';
     position: absolute;
-    bottom: -2px;
+    bottom: 8px;
     left: 0;
     right: 0;
     height: 1px;
@@ -265,6 +279,7 @@ nav {
     font-weight: 600 !important;
     letter-spacing: .08em !important;
     transition: background var(--trans), transform var(--trans) !important;
+    min-height: var(--tap);
 }
 
 .btn-urgence::after {
@@ -276,16 +291,20 @@ nav {
     transform: translateY(-2px);
 }
 
-/* BURGER */
+/* BURGER — zone tactile 44x44 garantie */
 .burger {
     display: none;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 5px;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 8px 0;
+    width: var(--tap);
+    height: var(--tap);
     flex-shrink: 0;
+    margin: 0 -6px;
 }
 
 .burger span {
@@ -323,7 +342,9 @@ nav {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 8px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-y: auto;
 }
 
 .mobile-menu.open {
@@ -337,6 +358,10 @@ nav {
     color: var(--blanc);
     text-decoration: none;
     transition: color var(--trans);
+    padding: 14px 24px;
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
 }
 
 .mobile-menu a:hover {
@@ -349,8 +374,10 @@ nav {
 .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 14px 32px;
+    min-height: var(--tap);
     border-radius: var(--radius);
     font-family: var(--font-body);
     font-weight: 600;
@@ -412,7 +439,7 @@ section {
 }
 
 .section-sub {
-    font-size: 1.05rem;
+    font-size: clamp(.95rem, .88rem + .35vw, 1.05rem);
     color: var(--gris);
     max-width: 560px;
     line-height: 1.8;
@@ -425,6 +452,7 @@ section {
     background: var(--rouge);
     text-align: center;
     padding: 10px 24px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
@@ -435,12 +463,19 @@ section {
     right: 0;
     z-index: 998;
     border-top: 1px solid rgba(255, 255, 255, .15);
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .urgence-bar a {
     color: #fff;
     text-decoration: none;
     font-size: 1rem;
+    padding: 4px 0;
 }
 
 .urgence-bar a:hover {
@@ -482,7 +517,7 @@ footer {
 }
 
 .footer-col ul li {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .footer-col ul li a {
@@ -490,6 +525,10 @@ footer {
     text-decoration: none;
     font-size: .9rem;
     transition: color var(--trans);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 4px 0;
 }
 
 .footer-col ul li a:hover {
@@ -505,6 +544,8 @@ footer {
     justify-content: space-between;
     color: var(--gris);
     font-size: .8rem;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 /* ========================
@@ -521,9 +562,30 @@ footer {
     transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .fade-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 /* ========================
    RESPONSIVE
 ======================== */
+
+/* Tablette (portrait & paysage) — resserre le footer avant le collapse mobile */
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 768px) {
 
     .nav-links,
@@ -537,12 +599,11 @@ footer {
 
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 32px;
     }
 
     .footer-bottom {
         flex-direction: column;
-        gap: 8px;
         text-align: center;
     }
 
@@ -556,7 +617,6 @@ footer {
         padding: 0 16px;
     }
 
-    /* S'assurer que le logo ne prend pas toute la place */
     .logo-text strong {
         font-size: 1.1rem;
     }
